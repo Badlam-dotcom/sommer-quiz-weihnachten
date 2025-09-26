@@ -1,0 +1,35 @@
+﻿@model QuizViewModel
+@{
+    ViewData["Title"] = "Ergebnis";
+    var percentage = (double)Model.Score / Model.TotalQuestions * 100;
+    var grade = percentage >= 80 ? "Ausgezeichnet!" :
+                percentage >= 60 ? "Gut gemacht!" :
+                percentage >= 40 ? "Nicht schlecht!" : "Übung macht den Meister!";
+    var emoji = percentage >= 80 ? "🏆" :
+                percentage >= 60 ? "👍" :
+                percentage >= 40 ? "😊" : "💪";
+}
+
+<div class="result-summary">
+    <h2>@emoji Quiz beendet!</h2>
+    <div class="score-display">
+        @Model.Score von @Model.TotalQuestions Punkten
+        <div style="font-size: 0.8em; margin-top: 5px;">
+            (@Math.Round(percentage, 1)%)
+        </div>
+    </div>
+    <h3>@grade</h3>
+    <p>Vielen Dank fürs Mitmachen, <strong>@Model.PlayerName</strong>!</p>
+</div>
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="/" class="btn">Neues Quiz starten 🔄</a>
+    <a href="/admin" class="btn" style="background: linear-gradient(45deg, #6c757d, #495057);">
+        Bestenliste ansehen 📊
+    </a>
+</div>
+
+<div style="margin-top: 30px; font-size: 0.9em; color: #6c757d; text-align: center;">
+    <p>🎄 Frohe Weihnachten und einen guten Rutsch ins neue Jahr!</p>
+    <p>📧 Dein Ergebnis wurde automatisch gespeichert.</p>
+</div>

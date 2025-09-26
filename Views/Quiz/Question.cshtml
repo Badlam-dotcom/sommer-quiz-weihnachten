@@ -1,0 +1,47 @@
+﻿@model QuizViewModel
+@{
+    ViewData["Title"] = $"Frage {Model.CurrentQuestionIndex}";
+}
+
+<div class="progress-bar">
+    <div class="progress-fill" style="width: @(((double)Model.CurrentQuestionIndex / Model.TotalQuestions) * 100)%"></div>
+</div>
+
+<div class="question-card">
+    <div class="question-number">
+        Frage @Model.CurrentQuestionIndex von @Model.TotalQuestions
+    </div>
+    <div class="question-text">
+        @Model.CurrentQuestion?.Question
+    </div>
+
+    <form method="post" action="/answer" id="questionForm">
+        <div class="options">
+            @for (int i = 0; i < (Model.CurrentQuestion?.Options.Count ?? 0); i++)
+            {
+                <div class="option">
+                    <input type="radio" name="selectedAnswer" value="@i" id="option@(i)">
+                    <div class="option-text">@Model.CurrentQuestion?.Options[i]</div>
+                </div>
+            }
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <button type="submit" class="btn submit-btn" disabled>
+                @if (Model.CurrentQuestionIndex == Model.TotalQuestions)
+                {
+                    <span>Quiz beenden! 🏆</span>
+                }
+                else
+                {
+                    <span>Nächste Frage ➡️</span>
+                }
+            </button>
+        </div>
+    </form>
+</div>
+
+<div style="text-align: center; margin-top: 20px; color: #6c757d;">
+    <p>👤 Spieler: <strong>@Model.PlayerName</strong></p>
+    <p>⭐ Aktuelle Punkte: <strong>@Model.Score</strong></p>
+</div>

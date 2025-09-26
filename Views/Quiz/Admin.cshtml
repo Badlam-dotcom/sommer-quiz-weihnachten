@@ -1,0 +1,69 @@
+﻿@model List<QuizResult>
+@{
+    ViewData["Title"] = "Bestenliste";
+}
+
+<h2>🏆 Quiz Bestenliste</h2>
+<p>Alle Ergebnisse im Überblick:</p>
+
+@if (Model.Any())
+{
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Rang</th>
+                <th>Name</th>
+                <th>Punkte</th>
+                <th>Prozent</th>
+                <th>Datum</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int rank = 1;
+            }
+            @foreach (var result in Model)
+            {
+                <tr>
+                    <td>
+                        @if (rank == 1)
+                        {
+                            <span>🥇</span>
+                        }
+                        else if (rank == 2)
+                        {
+
+                            <span>🥈</span>
+                        }
+                        else if (rank == 3)
+                        {
+
+                            <span>🥉</span>
+                        }
+                        else
+                        {
+
+                            <span>@rank.</span>
+                        }
+                    </td>
+                    <td><strong>@result.PlayerName</strong></td>
+                    <td>@result.Score / 8</td>
+                    <td>@Math.Round((double)result.Score / 8 * 100, 1)%</td>
+                    <td>@result.CompletedAt.ToString("dd.MM.yyyy HH:mm")</td>
+                </tr>
+                rank++;
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div style="text-align: center; margin: 40px 0; color: #6c757d;">
+        <p>Noch keine Ergebnisse vorhanden.</p>
+        <p>Sei der Erste und starte das Quiz!</p>
+    </div>
+}
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="/" class="btn">Zurück zum Quiz 🎯</a>
+</div>

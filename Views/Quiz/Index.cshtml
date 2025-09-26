@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Start";
+}
+
+<div class="text-center">
+    <h2>Willkommen zum SOMMER Weihnachts-Quiz! 🎅</h2>
+    <p class="mb-4">Teste dein Wissen über unser Unternehmen und gewinne tolle Preise!</p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+
+    <form method="post" action="/start">
+        <div class="form-group">
+            <label for="playerName">Dein Name:</label>
+            <input type="text" id="playerName" name="playerName" required placeholder="Gib deinen Namen ein...">
+        </div>
+        <button type="submit" class="btn">Quiz starten! 🚀</button>
+    </form>
+
+    <div style="margin-top: 30px; font-size: 0.9em; color: #6c757d;">
+        <p>📱 Tipp: Dieses Quiz funktioniert am besten auf deinem Handy!</p>
+        <p>⏱️ Durchschnittliche Dauer: 5-7 Minuten</p>
+    </div>
+</div>
